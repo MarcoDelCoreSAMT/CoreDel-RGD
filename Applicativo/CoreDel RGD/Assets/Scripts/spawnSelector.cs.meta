@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 595ff4e205a187c4b88bcff21d6d9c06
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
+  - Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
