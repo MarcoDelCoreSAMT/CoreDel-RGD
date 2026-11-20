@@ -8,6 +8,10 @@ public class quit : MonoBehaviour
 {
     void OnMouseDown()
     {
-        Debug.Log("Quit button clicked");
+    #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+    Application.Quit();
+#endif
     }
 }

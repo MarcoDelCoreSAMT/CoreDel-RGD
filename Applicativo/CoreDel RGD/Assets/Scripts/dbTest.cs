@@ -1,10 +1,11 @@
-using UnityEngine;
-using Microsoft.Data.Sqlite;
 using System.IO;
-using System.Data;
+using UnityEngine;
+using SQLitePCL;
 
 public class dbTest : MonoBehaviour
 {
+    SQLitePCL.Batteries_V2.Init();
+
     void Start()
     {
         Debug.Log("Script di test funzionante");

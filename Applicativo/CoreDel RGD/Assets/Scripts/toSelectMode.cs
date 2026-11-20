@@ -5,6 +5,6 @@ public class startButton : MonoBehaviour
 {
     private void OnMouseDown()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("selectGameMode");
     }
 }

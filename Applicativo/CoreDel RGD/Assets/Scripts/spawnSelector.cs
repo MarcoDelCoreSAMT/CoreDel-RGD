@@ -23,7 +23,7 @@ public class spawnSelector : MonoBehaviour
 
     private void OnMouseDown()
     {
-        OnTriggerEnter2D(GetComponent<Collider2D>());
+        Mostra(GetComponent<Collider2D>());
     }
 
     private void CreaBtn(string testo, string hexColore, Vector3 btnLocated)
@@ -62,7 +62,7 @@ public class spawnSelector : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void Mostra(Collider2D collision)
     {
         if (tagActive == collision.tag) return;
 
@@ -74,7 +74,7 @@ public class spawnSelector : MonoBehaviour
         {
             CreaBtn("Username:", "#969595", new Vector3(-0.5f, 2.59f, -1));
             CreaBtn("Mail:", "#969595", new Vector3(-0.5f, 1.59f, -1));
-            CreaBtn("Change data", "#5C4F4A", new Vector3(-0.5f, 0.589f, -1));
+            CreaBtn("Change data", "#5C4F4A", new Vector3(6.35f, 0.589f, -1));
             showAvatar();
         }
         else if (collision.tag == "setInterface")
@@ -98,7 +98,7 @@ public class spawnSelector : MonoBehaviour
         {
             CreaBtn("Text Size:", "#969595", new Vector3(-0.5f, 2.59f, -1));
             CreaBtn("High contrast:", "#969595", new Vector3(-0.5f, 1.59f, -1));
-            CreaBtn("Colorblind mode:", "#969595", new Vector3(-0.5f, 0.59f, -1));
+            CreaBtn("Colorblind set:", "#969595", new Vector3(-0.5f, 0.59f, -1));
         }
         else
         {
@@ -121,5 +121,12 @@ public class spawnSelector : MonoBehaviour
 
         // Svuota la lista distruggendo oggetti
         createdGameObj.Clear();
+    }
+
+    private void Awake()
+    {
+        tagActive = "";
+        createdGameObj.Clear();
+        spawnedButton = spawnedAvatar = spawnedSlider = null;
     }
 }

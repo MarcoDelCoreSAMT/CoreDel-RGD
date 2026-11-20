@@ -3,16 +3,15 @@ using UnityEngine;
 public class introLightMove : MonoBehaviour
 {
     public introLogoMove logoMove;
-    private float speed = 0.35f;
+    private float speed = 5.5f;
 
     // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.right * speed;
+        transform.position += Vector3.right * (speed * Time.deltaTime);
 
-        if (transform.position.x >= 9f)
+        if (transform.position.x >= 10f)
         {
-            Debug.Log("La luce ha raggiunto X >= 9! Attivo il logo.");
             if (logoMove != null)
             {
                 logoMove.spostaLogo();

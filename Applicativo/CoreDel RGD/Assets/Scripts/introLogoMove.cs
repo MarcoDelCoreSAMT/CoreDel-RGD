@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class introLogoMove : MonoBehaviour
 {
-    private float speed = 0.05f;
+    private float speed = 1.5f;
     private bool logoMoving = false;
 
     public void spostaLogo()
@@ -14,7 +14,7 @@ public class introLogoMove : MonoBehaviour
 
     public void toMainMenu() 
     {
-        transform.position = new Vector3(transform.position.x, 6.87f, transform.position.z);
+        transform.position = new Vector3(transform.position.x, transform.position.y, 1.5f);
         Debug.Log("Logo fermo, carico la scena MainMenu");
         SceneManager.LoadScene("MainMenu");
     }
@@ -23,9 +23,9 @@ public class introLogoMove : MonoBehaviour
     {
         if (logoMoving)
         {
-            transform.position += Vector3.up * speed;
+            transform.position += Vector3.forward * (speed * Time.deltaTime);
 
-            if (transform.position.y >= 6.87f)
+            if (transform.position.z >= 1.5f)
             {
                 logoMoving = false;
                 toMainMenu();

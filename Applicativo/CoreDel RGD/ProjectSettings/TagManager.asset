@@ -8,6 +8,7 @@ TagManager:
   - setInterface
   - audioSettings
   - accessibilityBtnId
+  - cornerMenuGameMode
   layers:
   - Default
   - TransparentFX
