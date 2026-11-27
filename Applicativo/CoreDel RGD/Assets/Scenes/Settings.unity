@@ -270,6 +270,7 @@ MonoBehaviour:
   btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
   Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
   sliderVolume: {fileID: 0}
+  txtPfData: {fileID: 4479857242017370814, guid: 3dfcf9e4126f9314f8d33c5fa4b1229f, type: 3}
 --- !u!1 &232413131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1058,6 +1059,7 @@ MonoBehaviour:
   btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
   Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
   sliderVolume: {fileID: 0}
+  txtPfData: {fileID: 0}
 --- !u!1 &614723290
 GameObject:
   m_ObjectHideFlags: 0
@@ -1209,6 +1211,7 @@ MonoBehaviour:
   btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
   Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
   sliderVolume: {fileID: 0}
+  txtPfData: {fileID: 0}
 --- !u!1 &647850574
 GameObject:
   m_ObjectHideFlags: 0
@@ -1707,6 +1710,7 @@ MonoBehaviour:
   btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
   Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
   sliderVolume: {fileID: 5280477992170668385, guid: 772c80f7577abe84d97a2a54fe0c8de0, type: 3}
+  txtPfData: {fileID: 0}
 --- !u!1 &1498573611
 GameObject:
   m_ObjectHideFlags: 0
