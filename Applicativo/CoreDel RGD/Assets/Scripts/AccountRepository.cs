@@ -7,8 +7,6 @@ using UnityEngine.SceneManagement;
 
 public class AccountRepository
 {
-    // Database presente in C:\Users\ibv606\AppData\LocalLow\DefaultCompany\CoreDel RGD
-
     private const int Iterazioni = 10000; // Numero di iterazioni per PBKDF2
     private readonly string connectionString;
 
@@ -32,12 +30,12 @@ public class AccountRepository
     {
         errore = null;
         username = username.Trim();
-        if (string.IsNullOrEmpty(username) || username.Length < 3)
+        if ((username.Length < 3) || (string.IsNullOrEmpty(username)))
         {
             errore = "Username troppo corto (min. 3 caratteri).";
             return false;
         }
-        if (string.IsNullOrEmpty(password) || password.Length < 8)
+        if ((password.Length < 8) || (string.IsNullOrEmpty(password)))
         {
             errore = "Password troppo corta (min. 8 caratteri).";
             return false;
@@ -80,5 +78,39 @@ public class AccountRepository
         byte[] hashDb = (byte[])reader["passwordHash"];
         byte[] salt = (byte[])reader["salt"];
         return CryptographicOperations.FixedTimeEquals(hashDb, Hash(password, salt));
+    }
+
+    public class AccountInfo
+    {
+        public string Username;
+        public int Crediti;
+    }
+
+    public AccountInfo ReadUserDetails(string username)
+    {
+        using var c = new SqliteConnection(connectionString);
+        c.Open();
+        using var cmd = c.CreateCommand();
+        cmd.CommandText = "SELECT username, email, crediti FROM accountsList WHERE username = @u;";
+        cmd.Parameters.AddWithValue("@u", username);
+        using var r = cmd.ExecuteReader();
+        if (!r.Read()) return null;
+
+        return new AccountInfo
+        {
+            Username = r.GetString(0),
+            Crediti = r.GetInt32(2)
+        };
+    }
+
+    // Check se account esiste già
+    public bool UserExist(string username)
+    {
+        using var c = new SqliteConnection(connectionString);
+        c.Open();
+        using var cmd = c.CreateCommand();
+        cmd.CommandText = "SELECT 1 FROM accountsList WHERE username = @u;";
+        cmd.Parameters.AddWithValue("@u", username);
+        return cmd.ExecuteScalar() != null;
     }
 }

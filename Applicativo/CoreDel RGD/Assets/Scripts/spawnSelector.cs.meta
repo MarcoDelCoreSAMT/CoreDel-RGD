@@ -6,6 +6,8 @@ MonoImporter:
   defaultReferences:
   - btnPrefab: {fileID: 5769296264496333610, guid: 487fb4df9538dbe41a52ce35aff65cd9, type: 3}
   - Avatar: {fileID: 4086882399667925833, guid: 8cdb0800e585ce4419385626a264a8fe, type: 3}
+  - sliderVolume: {instanceID: 0}
+  - txtPfData: {fileID: 4479857242017370814, guid: 3dfcf9e4126f9314f8d33c5fa4b1229f, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
+using static AccountRepository;
 
 public class spawnSelector : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class spawnSelector : MonoBehaviour
     public GameObject Avatar;
     public GameObject sliderVolume;
     public GameObject txtPfData;
+    public TextMeshPro selectSection => GameObject.Find("selectSection")?.GetComponent<TextMeshPro>();
 
     // static per evitare di sovrascrivere lo stato quando si clicca su un altro oggetto
     private static string tagActive = "";
@@ -25,6 +27,16 @@ public class spawnSelector : MonoBehaviour
     private static GameObject spawnedAvatar = null;
     private static GameObject spawnedSlider = null;
     private static GameObject spawnedDetData = null;
+
+    private AccountRepository AccountInfo;
+
+    private void Start()
+    {
+        if (selectSection != null)
+        {
+            selectSection.text = "Seleziona una categoria dal menu di sinistra";
+        }
+    }
 
     private void OnMouseDown()
     {
@@ -49,7 +61,7 @@ public class spawnSelector : MonoBehaviour
         }
     }
 
-    private void txtData(string testo, string hexColore, Vector3 dataLocated)
+    private void txtData(string testoDT, string hexColore, Vector3 dataLocated)
     {   
         spawnedDetData = Instantiate(txtPfData, dataLocated, Quaternion.identity);
 
@@ -57,16 +69,15 @@ public class spawnSelector : MonoBehaviour
 
         if (spawnedButton != null)
         {
-            TMP_Text txtPfData = spawnedButton.GetComponentInChildren<TMP_Text>();
-            if (txtPfData != null)
-            {
-                txtPfData.text = testo;
+            TMP_Text txtPfData = spawnedDetData.GetComponentInChildren<TMP_Text>();
+            if (txtPfData == null) return;
+            
+            txtPfData.text = testoDT;
 
-                Material matTxtData = txtPfData.fontMaterial;
-                Color coloreFinale = ColorUtility.TryParseHtmlString(hexColore, out Color parsedColor) ? parsedColor : Color.red;
-                matTxtData.SetColor("_FaceColor", coloreFinale);
-                matTxtData.SetColor("_OutlineColor", Color.black);
-            }
+            Material matTxtData = txtPfData.fontMaterial;
+            Color coloreFinale = ColorUtility.TryParseHtmlString(hexColore, out Color parsedColor) ? parsedColor : Color.red;
+            matTxtData.SetColor("_FaceColor", coloreFinale);
+            matTxtData.SetColor("_OutlineColor", Color.black);
         }
     }
 
@@ -95,15 +106,18 @@ public class spawnSelector : MonoBehaviour
         ResetState();
         
         tagActive = collision.tag;
+        Destroy(selectSection);
 
         if (collision.tag == "userDetails")
         {
+            AccountInfo dati = Sessione.LoggedIn ? AccountInfo.ReadUserDetails(Sessione.Username) : null;
+
             CreaBtn("Username:", "#969595", new Vector3(-0.5f, 2.59f, -1));
-            CreaBtn("Mail:", "#969595", new Vector3(-0.5f, 1.59f, -1));
-            CreaBtn("Change data", "#5C4F4A", new Vector3(6.35f, 0.589f, -1));
+            CreaBtn("Crediti:", "#969595", new Vector3(-0.5f, 1.59f, -1));
             showAvatar();
 
-            txtData($"username.text", "#494848", new Vector3(11.75f, 0.25f, -1));
+            txtData(dati?.Username ?? "-", "#494848", new Vector3(11.75f, 0.25f, -1));
+            txtData(dati?.Crediti.ToString() ?? "0 crediti disponibili", "#494848", new Vector3(11.75f, -0.75f, -1));
         }
         else if (collision.tag == "setInterface")
         {
