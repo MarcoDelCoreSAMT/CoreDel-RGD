@@ -110,7 +110,7 @@ public class spawnSelector : MonoBehaviour
 
         if (collision.tag == "userDetails")
         {
-            AccountInfo dati = Sessione.LoggedIn ? AccountInfo.ReadUserDetails(Sessione.Username) : null;
+            AccountInfo dati = Sessione.LoggedIn ? AccountSave.Accounts.ReadUserDetails(Sessione.Username) : null;
 
             CreaBtn("Username:", "#969595", new Vector3(-0.5f, 2.59f, -1));
             CreaBtn("Crediti:", "#969595", new Vector3(-0.5f, 1.59f, -1));
@@ -121,26 +121,27 @@ public class spawnSelector : MonoBehaviour
         }
         else if (collision.tag == "setInterface")
         {
-            CreaBtn("Interface scale:", "#969595", new Vector3(-0.5f, 2.59f, -1));
-            CreaBtn("Language:", "#969595", new Vector3(-0.5f, 1.59f, -1));
-            CreaBtn("Confirm bonus", "#969595", new Vector3(-0.5f, 0.59f, -1));
+            CreaBtn("Interface scale", "#969595", new Vector3(-0.5f, 2.59f, -1));
+            CreaBtn("Language", "#969595", new Vector3(-0.5f, 1.59f, -1));
+            CreaBtn("Auto Confirm", "#969595", new Vector3(-0.5f, 0.59f, -1));
         }
         else if (collision.tag == "audioSettings")
         {
-            CreaBtn("Master Volume:", "#969595", new Vector3(-0.5f, 2.59f, -1));
+            CreaBtn("Master Volume", "#969595", new Vector3(-0.5f, 2.59f, -1));
             showSliderVolume(new Vector3(0f, 0f, -1));
 
-            CreaBtn("Music Volume:", "#969595", new Vector3(-0.5f, 1.59f, -1));
+            CreaBtn("Music Volume", "#969595", new Vector3(-0.5f, 1.59f, -1));
+            showSliderVolume(new Vector3(0f, 0f, -1));
 
-
-            CreaBtn("SFX Volume:", "#969595", new Vector3(-0.5f, 0.59f, -1));
+            CreaBtn("SFX Volume", "#969595", new Vector3(-0.5f, 0.59f, -1));
+            showSliderVolume(new Vector3(0f, 0f, -1));
 
         }
         else if (collision.tag == "accessibilityBtnId")
         {
-            CreaBtn("Text Size:", "#969595", new Vector3(-0.5f, 2.59f, -1));
-            CreaBtn("High contrast:", "#969595", new Vector3(-0.5f, 1.59f, -1));
-            CreaBtn("Colorblind set:", "#969595", new Vector3(-0.5f, 0.59f, -1));
+            CreaBtn("Text Size", "#969595", new Vector3(-0.5f, 2.59f, -1));
+            CreaBtn("High contrast", "#969595", new Vector3(-0.5f, 1.59f, -1));
+            CreaBtn("Colorblind set", "#969595", new Vector3(-0.5f, 0.59f, -1));
         }
         else
         {

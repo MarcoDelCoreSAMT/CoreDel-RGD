@@ -9,6 +9,7 @@ TagManager:
   - audioSettings
   - accessibilityBtnId
   - cornerMenuGameMode
+  - menuBurgerIn
   layers:
   - Default
   - TransparentFX

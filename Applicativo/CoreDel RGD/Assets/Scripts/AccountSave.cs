@@ -1,9 +1,6 @@
-using System;
+using System.Collections;
 using System.IO;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -24,7 +21,7 @@ public class AccountSave : MonoBehaviour
         return dirDb;
     }
 
-    private static AccountRepository Accounts =>
+    public static AccountRepository Accounts =>
         repo ??= new AccountRepository(Path.Combine(DbFolder(), "accounts.db"));
 
     private bool CheckField()
@@ -40,32 +37,42 @@ public class AccountSave : MonoBehaviour
         else Debug.Log(testo);
     }
 
-    public async void SignClick()
+    public void SignClick()
     {
         if (!CheckField()) return;
-        Mostra(Accounts.Registra(usernameInput.text, passwordInput.text, out string errore)
-            ? "Account creato! Riavvio..." : errore);
+        bool ok = Accounts.Registra(usernameInput.text, passwordInput.text, out string errore);
+        Mostra(ok ? "Account creato! Riavvio..." : errore);
+        if (ok) StartCoroutine(CaricaDopo("Intro", 2f));
+    }
 
-        if (messaggio.text != errore) 
+    public void LogClick()
+    {
+        if (!CheckField()) return;
+        string utente = usernameInput.text.Trim();
+
+        if (Accounts.Login(utente, passwordInput.text))
         {
-            await Task.Delay(TimeSpan.FromSeconds(2f));
-            SceneManager.LoadScene("Intro");
+            // nome come scritto nel database (maiuscole comprese)
+            Sessione.Accesso(Accounts.ReadUserDetails(utente).Username);
+            Mostra("Accesso effettuato");
+            StartCoroutine(CaricaDopo("MainMenu", 2f));
+        }
+        else
+        {
+            Mostra("Credenziali errate o assenti");
+            StartCoroutine(CancellaMessaggio(2f));
         }
     }
 
-    public async void LogClick()
+    private IEnumerator CaricaDopo(string scena, float secondi)
     {
-        if (!CheckField()) return;
-        Mostra(Accounts.Login(usernameInput.text, passwordInput.text)
-            ? "Accesso effettuato" : "Credenziali errate o assenti");
+        yield return new WaitForSeconds(secondi);
+        SceneManager.LoadScene(scena);
+    }
 
-        if (messaggio.text == "Accesso effettuato") 
-        {
-            await Task.Delay(TimeSpan.FromSeconds(2f));
-            SceneManager.LoadScene("MainMenu");
-        }
-
-        await Task.Delay(TimeSpan.FromSeconds(2f));
-        messaggio.text = "";
+    private IEnumerator CancellaMessaggio(float secondi)
+    {
+        yield return new WaitForSeconds(secondi);
+        if (messaggio != null) messaggio.text = "";
     }
 }
